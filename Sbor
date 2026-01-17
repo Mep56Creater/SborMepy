@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сбор на микрофон 🎤</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #00c6ff;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            width: 45%;
+            border-radius: 15px;
+            transition: width 1s;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 114, 255, 0.4);
+        }
+        
+        .payment-option {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Сбор на микрофон!</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">
+            Если не сложно - поддержи! Каждый вклад важен для улучшения качества звука
+        </p>
+        
+        <div style="background: rgba(0,0,0,0.3); padding: 25px; border-radius: 15px; margin: 30px 0;">
+            <h3>Собрано: <span id="amount" style="color: #00c6ff; font-size: 1.8rem;">85 BYN</span> из 200 BYN</h3>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <p>Осталось собрать: <strong>115 BYN</strong></p>
+        </div>
+        
+        <!-- ЮMoney -->
+        <div class="payment-option">
+            <h3>💳 ЮMoney</h3>
+            <p>Оплата банковской картой или с кошелька</p>
+            <a href="https://yoomoney.ru/transfer/quickpay?requestId=4100118849437740&sum=100&label=mic" 
+               class="btn" target="_blank">Поддержать 100 BYN</a>
+        </div>
+        
+        <!-- Карта -->
+        <div class="payment-option">
+            <h3>💳 Перевод на карту</h3>
+            <p>Прямой перевод на банковскую карту</p>
+            <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin: 15px 0;">
+                <p><strong>Номер карты:</strong> [Твой номер карты]</p>
+                <p><strong>Получатель:</strong> [Твое имя]</p>
+            </div>
+        </div>
+        
+        <p style="margin-top: 40px; opacity: 0.8; font-size: 0.9rem;">
+            Спасибо за поддержку! ❤️ Средства пойдут на покупку качественного микрофона.
+        </p>
+    </div>
+    
+    <script>
+        // Анимация прогресс-бара
+        setTimeout(() => {
+            document.getElementById('progress').style.width = '45%';
+        }, 500);
+        
+        // Имитация новых донатов
+        let currentAmount = 85;
+        setInterval(() => {
+            if (Math.random() > 0.8 && currentAmount < 200) {
+                currentAmount += Math.floor(Math.random() * 10) + 1;
+                if (currentAmount > 200) currentAmount = 200;
+                
+                document.getElementById('amount').textContent = currentAmount + ' BYN';
+                document.getElementById('progress').style.width = (currentAmount / 200 * 100) + '%';
+            }
+        }, 7000);
+    </script>
+</body>
+</html>
